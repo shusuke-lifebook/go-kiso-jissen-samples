@@ -95,6 +95,25 @@
   "workbench.iconTheme": "vscode-icons",
   "workbench.colorTheme": "Monokai",
 
+  // Djangoのプラグインの有効でhtmlがdjとなるのを防ぐ対応
+  "vsicons.associations.files": [
+    {
+      "icon": "html",
+      "extensions": ["html"],
+      "format": "svg"
+    },
+    {
+      "icon": "django",
+      "extensions": ["djhtml", "jinja"],
+      "format": "svg"
+    }
+  ],
+  // Emmetの設定
+  "emmet.includeLanguages": {
+    "html": "html",
+    "django-html": "html",
+    "jinja-html": "html"
+  },
   // ============================================================
   // Git 設定
   // ============================================================
