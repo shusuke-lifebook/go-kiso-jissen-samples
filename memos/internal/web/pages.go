@@ -12,10 +12,10 @@ import (
 
 // templates と static の中のファイルを、実行ファイルに埋め込む。
 //
-// go:embed templates/*.html static/*
+//go:embed templates/*.html static/*
 var files embed.FS
 
-var pages = template.Must(template.New("").Funcs(template.FuncMap{"data": func(m *memo.Memo) string { return m.UpdatedAt.Format("2006-01-02 15:04") }}).ParseFS(files, "templates/*.html"))
+var pages = template.Must(template.New("").Funcs(template.FuncMap{"date": func(m *memo.Memo) string { return m.UpdatedAt.Format("2006-01-02 15:04") }}).ParseFS(files, "templates/*.html"))
 
 // listPage は、 一覧の画面に渡すデータ
 type listPage struct {
@@ -37,9 +37,9 @@ func (srv *Server) registerPages(mux *http.ServeMux) {
 	mux.HandleFunc("GET /{$}", srv.listPage)
 	mux.HandleFunc("GET /memos/new", srv.newPage)
 	mux.HandleFunc("POST /memos/", srv.createPage)
-	mux.HandleFunc("GET /memos/${id}/edit", srv.editPage)
-	mux.HandleFunc("POST /memos/${id}/edit", srv.updatePage)
-	mux.HandleFunc("POST /memos/${id}/delete", srv.deletePage)
+	mux.HandleFunc("GET /memos/{id}/edit", srv.editPage)
+	mux.HandleFunc("POST /memos/{id}/edit", srv.updatePage)
+	mux.HandleFunc("POST /memos/{id}/delete", srv.deletePage)
 	mux.Handle("GET /static/", http.FileServerFS(files))
 }
 
