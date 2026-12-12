@@ -21,3 +21,9 @@
 
 ## SQLiteのドライバ
 - go get modernc.org/sqlite
+
+## ビルド
+- linux(WSL)
+  go build -ldflags "-X main.version=1.0.0" -o dist/memos-linux-amd64 ./cmd/memos
+
+  
